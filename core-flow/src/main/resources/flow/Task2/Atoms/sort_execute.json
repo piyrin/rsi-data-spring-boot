@@ -1,0 +1,54 @@
+{
+  "id": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_SORT_EXECUTE",
+  "name": "TASK2_ATOM_SORT_EXECUTE",
+  "title": "sort_execute",
+  "type": "flow",
+  "params": [
+    {
+      "name": "task2RunId",
+      "type": "String",
+      "scope": "defaultScope"
+    }
+  ],
+  "results": [
+    {
+      "name": "task2AtomResult",
+      "type": "String",
+      "scope": "defaultScope"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "executeAtom",
+      "title": "sort_execute",
+      "type": "event",
+      "reference": "TASK2_ATOM_SORT_EXECUTE",
+      "params": [
+        {
+          "name": "task2RunId",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ],
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "executeAtom",
+      "condition": "true"
+    },
+    {
+      "source": "executeAtom",
+      "target": "end",
+      "condition": "true"
+    }
+  ]
+}

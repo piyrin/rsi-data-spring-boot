@@ -1,0 +1,54 @@
+{
+  "id": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_COLUMN_DRAFT_V2",
+  "name": "TASK2_ATOM_COLUMN_DRAFT_V2",
+  "title": "column_draft_v2",
+  "type": "flow",
+  "params": [
+    {
+      "name": "task2RunId",
+      "type": "String",
+      "scope": "defaultScope"
+    }
+  ],
+  "results": [
+    {
+      "name": "task2AtomResult",
+      "type": "String",
+      "scope": "defaultScope"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "executeAtom",
+      "title": "column_draft_v2",
+      "type": "event",
+      "reference": "TASK2_ATOM_COLUMN_DRAFT_V2",
+      "params": [
+        {
+          "name": "task2RunId",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ],
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "executeAtom",
+      "condition": "true"
+    },
+    {
+      "source": "executeAtom",
+      "target": "end",
+      "condition": "true"
+    }
+  ]
+}

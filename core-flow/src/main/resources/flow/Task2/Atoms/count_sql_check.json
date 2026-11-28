@@ -1,0 +1,54 @@
+{
+  "id": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_COUNT_SQL_CHECK",
+  "name": "TASK2_ATOM_COUNT_SQL_CHECK",
+  "title": "count_sql_check",
+  "type": "flow",
+  "params": [
+    {
+      "name": "task2RunId",
+      "type": "String",
+      "scope": "defaultScope"
+    }
+  ],
+  "results": [
+    {
+      "name": "task2AtomResult",
+      "type": "String",
+      "scope": "defaultScope"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "executeAtom",
+      "title": "count_sql_check",
+      "type": "event",
+      "reference": "TASK2_ATOM_COUNT_SQL_CHECK",
+      "params": [
+        {
+          "name": "task2RunId",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ],
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "executeAtom",
+      "condition": "true"
+    },
+    {
+      "source": "executeAtom",
+      "target": "end",
+      "condition": "true"
+    }
+  ]
+}

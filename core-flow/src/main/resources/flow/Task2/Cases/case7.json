@@ -1,0 +1,179 @@
+{
+  "id": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_CASE7",
+  "name": "TASK2_CASE7",
+  "title": "Top N 去重",
+  "type": "flow",
+  "params": [
+    {
+      "name": "task2RunId",
+      "type": "String",
+      "scope": "defaultScope"
+    }
+  ],
+  "results": [
+    {
+      "name": "task2Result",
+      "type": "String",
+      "scope": "defaultScope"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "intent",
+      "title": "top_n_intent_v4",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_TOP_N_INTENT_V4",
+      "params": [
+        {
+          "name": "task2RunId",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ],
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
+    },
+    {
+      "id": "inspect",
+      "title": "top_n_inspect_v4",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_TOP_N_INSPECT_V4",
+      "params": [
+        {
+          "name": "task2RunId",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ],
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
+    },
+    {
+      "id": "policy",
+      "title": "top_n_policy_v4",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_TOP_N_POLICY_V4",
+      "params": [
+        {
+          "name": "task2RunId",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ],
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
+    },
+    {
+      "id": "generate",
+      "title": "top_n_generate_v4",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_TOP_N_GENERATE_V4",
+      "params": [
+        {
+          "name": "task2RunId",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ],
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
+    },
+    {
+      "id": "execute",
+      "title": "top_n_execute_v4",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_TOP_N_EXECUTE_V4",
+      "params": [
+        {
+          "name": "task2RunId",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ],
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
+    },
+    {
+      "id": "publishResult",
+      "title": "返回评分与执行结果",
+      "type": "event",
+      "reference": "TASK2_FINISH",
+      "params": [
+        {
+          "name": "task2RunId",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ],
+      "results": [
+        {
+          "name": "task2Result",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "intent",
+      "condition": "true"
+    },
+    {
+      "source": "intent",
+      "target": "inspect",
+      "condition": "true"
+    },
+    {
+      "source": "inspect",
+      "target": "policy",
+      "condition": "true"
+    },
+    {
+      "source": "policy",
+      "target": "generate",
+      "condition": "true"
+    },
+    {
+      "source": "generate",
+      "target": "execute",
+      "condition": "true"
+    },
+    {
+      "source": "execute",
+      "target": "publishResult",
+      "condition": "true"
+    },
+    {
+      "source": "publishResult",
+      "target": "end",
+      "condition": "true"
+    }
+  ]
+}

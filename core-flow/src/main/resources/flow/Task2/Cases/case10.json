@@ -1,0 +1,154 @@
+{
+  "id": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_CASE10",
+  "name": "TASK2_CASE10",
+  "title": "赛事筛选和去重计数",
+  "type": "flow",
+  "params": [
+    {
+      "name": "task2RunId",
+      "type": "String",
+      "scope": "defaultScope"
+    }
+  ],
+  "results": [
+    {
+      "name": "task2Result",
+      "type": "String",
+      "scope": "defaultScope"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "intent",
+      "title": "filter_count_intent",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_FILTER_COUNT_INTENT",
+      "params": [
+        {
+          "name": "task2RunId",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ],
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
+    },
+    {
+      "id": "verify",
+      "title": "filter_count_verify",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_FILTER_COUNT_VERIFY",
+      "params": [
+        {
+          "name": "task2RunId",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ],
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
+    },
+    {
+      "id": "generate",
+      "title": "filter_count_generate",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_FILTER_COUNT_GENERATE",
+      "params": [
+        {
+          "name": "task2RunId",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ],
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
+    },
+    {
+      "id": "execute",
+      "title": "filter_count_execute",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_FILTER_COUNT_EXECUTE",
+      "params": [
+        {
+          "name": "task2RunId",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ],
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
+    },
+    {
+      "id": "publishResult",
+      "title": "返回评分与执行结果",
+      "type": "event",
+      "reference": "TASK2_FINISH",
+      "params": [
+        {
+          "name": "task2RunId",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ],
+      "results": [
+        {
+          "name": "task2Result",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "intent",
+      "condition": "true"
+    },
+    {
+      "source": "intent",
+      "target": "verify",
+      "condition": "true"
+    },
+    {
+      "source": "verify",
+      "target": "generate",
+      "condition": "true"
+    },
+    {
+      "source": "generate",
+      "target": "execute",
+      "condition": "true"
+    },
+    {
+      "source": "execute",
+      "target": "publishResult",
+      "condition": "true"
+    },
+    {
+      "source": "publishResult",
+      "target": "end",
+      "condition": "true"
+    }
+  ]
+}

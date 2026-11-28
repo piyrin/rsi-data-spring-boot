@@ -1,0 +1,2 @@
+# Keep the case files byte-identical to the published acceptance evidence.
+core-flow/src/main/resources/flow/Task2/**/*.json -text whitespace=cr-at-eol

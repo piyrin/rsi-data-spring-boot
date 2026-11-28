@@ -1,0 +1,54 @@
+{
+  "id": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_FILTER_COUNT_VERIFY",
+  "name": "TASK2_ATOM_FILTER_COUNT_VERIFY",
+  "title": "filter_count_verify",
+  "type": "flow",
+  "params": [
+    {
+      "name": "task2RunId",
+      "type": "String",
+      "scope": "defaultScope"
+    }
+  ],
+  "results": [
+    {
+      "name": "task2AtomResult",
+      "type": "String",
+      "scope": "defaultScope"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "executeAtom",
+      "title": "filter_count_verify",
+      "type": "event",
+      "reference": "TASK2_ATOM_FILTER_COUNT_VERIFY",
+      "params": [
+        {
+          "name": "task2RunId",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ],
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "executeAtom",
+      "condition": "true"
+    },
+    {
+      "source": "executeAtom",
+      "target": "end",
+      "condition": "true"
+    }
+  ]
+}

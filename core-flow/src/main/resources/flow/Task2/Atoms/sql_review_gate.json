@@ -1,0 +1,54 @@
+{
+  "id": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_SQL_REVIEW_GATE",
+  "name": "TASK2_ATOM_SQL_REVIEW_GATE",
+  "title": "sql_review_gate",
+  "type": "flow",
+  "params": [
+    {
+      "name": "task2RunId",
+      "type": "String",
+      "scope": "defaultScope"
+    }
+  ],
+  "results": [
+    {
+      "name": "task2AtomResult",
+      "type": "String",
+      "scope": "defaultScope"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "executeAtom",
+      "title": "sql_review_gate",
+      "type": "event",
+      "reference": "TASK2_ATOM_SQL_REVIEW_GATE",
+      "params": [
+        {
+          "name": "task2RunId",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ],
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "executeAtom",
+      "condition": "true"
+    },
+    {
+      "source": "executeAtom",
+      "target": "end",
+      "condition": "true"
+    }
+  ]
+}

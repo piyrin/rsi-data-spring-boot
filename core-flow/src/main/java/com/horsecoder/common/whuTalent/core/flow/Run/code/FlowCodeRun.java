@@ -3,42 +3,21 @@ package com.horsecoder.common.whuTalent.core.flow.Run.code;
 import cc.eamon.open.flow.core.FlowEngine;
 import cc.eamon.open.flow.core.stereotype.Flow;
 import cc.eamon.open.flow.spring.FlowComponent;
+import com.horsecoder.common.whuTalent.core.flow.Task2.Task2FlowRegistry;
+import com.horsecoder.common.whuTalent.core.flow.Task2.Task2PythonSession;
 
-import java.lang.String;
-
-
-/**
- * 运行
- * @com.horsecoder.common.whuTalent.dataTesting.core/FLOW_RUN
- * <p>
- * Author: horsecoder
- * Email: eamon@horsecoder.com
- */
 @FlowComponent
 public class FlowCodeRun {
-
-    /**
-     * 运行
-     * FLOW_CODE_RUN
-     *
-     * @param structure 结构
-     * @result result 结果
-     */
     @Flow("FLOW_CODE_RUN")
-    public void flowCodeRun(
-            String structure
-    ) {
-        // 初始化流程出参
-        String result = null;
-        // TODO：开始流程
-
-
-
-
-        // 结束流程
-        FlowEngine.instance().register("result", result);
-
+    public void flowCodeRun(String structure) throws Exception {
+        FlowEngine engine = FlowEngine.instance();
+        Task2FlowRegistry.register();
+        try (Task2PythonSession session = Task2PythonSession.start(structure)) {
+            engine.registerWithDefaultScope("task2RunId", session.runId());
+            engine.run(session.flowId());
+            Object result = engine.retrieveFlowResults(session.flowId()).get("task2Result");
+            if (!(result instanceof String)) throw new IllegalStateException("案例流程未返回执行结果。");
+            engine.registerWithDefaultScope("result", result);
+        }
     }
-
-
 }

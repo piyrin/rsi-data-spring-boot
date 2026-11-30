@@ -79,3 +79,5 @@ fabric.properties
 
 application-prod*.yaml
 Dockerfile.prod*
+
+core-integration/src/main/resources/gpt-key/key.json

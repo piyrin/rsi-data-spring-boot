@@ -1,0 +1,12 @@
+{
+  "url": "https://intlapi.thingo.com.cn/v1",
+  "key": "sk-RAM2le3aXLHNhft957Xc4ox1AZldFvotlyV7AxlfzDq5U0ns",
+  "model": "gpt-6-sol",
+  "thought": "CoT",
+  "prompts": [
+    {
+      "role": "system",
+      "content": "Let's think step by step."
+    }
+  ]
+}

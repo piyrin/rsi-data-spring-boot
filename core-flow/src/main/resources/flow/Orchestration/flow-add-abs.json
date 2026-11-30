@@ -1,15 +1,15 @@
 {
-  "id":"@cn.edu.whu/FLOW_ADD_ABS",
-  "name":"FLOW_ADD_ABS",
+  "id":"@cn.edu.whu.ymxiong/FLOW_ADD_ABS",
+  "name":"FLOW_ADD",
   "type":"flow",
-  "title":"加法后取绝对值",
-  "description":"先计算两个数的和，再取结果的绝对值",
+  "title":"实现两个数相加",
+  "description": "实现两个数相加",
   "params":[
     { "title":"数1", "name":"num1", "type":"Double", "notnull":true },
     { "title":"数2", "name":"num2", "type":"Double", "notnull":true }
   ],
   "results":[
-    { "title":"结果", "name":"result", "type":"Double", "notnull":true }
+    { "title":"运行结果", "name":"result", "type":"Double", "notnull":true }
   ],
   "nodes":[
     {
@@ -22,7 +22,7 @@
         { "title":"数2", "name":"num2", "type":"Double", "notnull":true }
       ],
       "results":[
-        { "title":"和", "name":"num", "type":"Double", "notnull":true }
+        { "title":"运行结果", "name":"num", "type":"Double", "notnull":true }
       ]
     },
     {
@@ -31,10 +31,10 @@
       "title":"绝对值",
       "reference":"@cn.edu.whu/FLOW_ABS",
       "params":[
-        { "title":"和", "name":"num", "type":"Double", "notnull":true }
+        { "title":"一个数", "name":"num", "type":"Double", "notnull":true }
       ],
       "results":[
-        { "title":"结果", "name":"result", "type":"Double", "notnull":true }
+        { "title":"运行结果", "name":"result", "type":"Double", "notnull":true }
       ]
     }
   ],

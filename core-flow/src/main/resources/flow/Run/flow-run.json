@@ -1,5 +1,5 @@
 {
-  "id":"@com.horsecoder.common.whuTalent.skillTesting.core/FLOW_RUN",
+  "id":"@com.horsecoder.common.whuTalent.dataTesting.core/FLOW_RUN",
   "name":"FLOW_RUN",
   "type":"flow",
   "title":"运行",
